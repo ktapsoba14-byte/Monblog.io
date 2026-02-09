@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tapsoba Ghislain | Portfolio & Blog</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+</head>
+<body>
+    <header>
+        <span class="tap">Tapsoba.dev</span>
+        <nav>
+            <button class="menu-toggle" aria-expanded="false" aria-controls="menu-list">☰ Menu</button>
+            <ul class="nav-list" id="menu-list">
+                <li><a href="#Acceuil">Accueil</a></li>
+                <li><a href="#Competances">Compétences</a></li>
+                <li><a href="#Portfolio">Portfolio</a></li>
+                <li><a href="#Contact">Contact</a></li>
+            </ul>
+        </nav>
+        <button class="btn" id="button-btn">Mode Sombre || Mode clair</button>
+    </header>
+
+    <section class="Acceuil" id="Acceuil">
+        <div class="Principale">
+            <h1 class="princ">TAPSOBA Kiswinsdida Ghislain Kévin | Futur Ingénieur en Informatique</h1>
+            <div class="bjr">
+                <img src="image/image.png" alt="Photo de kévin">
+                <div class="text">
+                    <p>Spécialiste en développement web et solutions logicielles, j'allie créativité et rigueur technique pour concevoir des outils numériques performants. Passionné par la cybersécurité et l'intelligence artificielle, je transforme vos idées en projets concrets et sécurisés.</p>
+                </div>
+            </div>
+        </div>
+        <div class="lien-projet">
+            <a href="#Competances">Compétances</a>
+            <a href="#Portfolio">Portfolio</a>
+        </div>
+    </section>
+
+    <section class="competances" id="Competances">
+        <h1>Mes compétances</h1>
+        <div class="mes-competances">
+            <div class="cart-competances">
+                <h3>Développement Web Front-end</h3>
+                <p>Conception d'interfaces utilisateur modernes et réactives (Responsive Design).</p>
+                <div class="couleur"></div>
+                <p>Creation de site web statiques</p>
+            </div>
+            <div class="cart-competances">
+                <h3>Développement Full-Stack</h3>
+                <p>Maîtrise des frameworks robustes comme Django (Python) et Laravel (PHP) pour des applications dynamiques.</p>
+                <div class="couleur"></div>
+                <p>Creation de site web dynamiques</p>
+            </div>
+            <div class="cart-competances">
+                <h3>Programmation logicielle</h3>
+                <p>Architecture logicielle et résolution de problèmes algorithmiques complexes en C, Java et Python.</p>
+                <p>Résolution de problèmes algorithmiques</p>
+            </div>
+            <div class="cart-competances">
+                <h3>Solutions Desktop</h3>
+                <p>Développement d'applications de bureau performantes avec Java Swing et Python.</p>
+                <p>Creation d'application</p>
+            </div>
+            <div class="cart-competances">
+                <h3>Outils</h3>
+                <ul>
+                    <li>Git/GitHub</li>
+                    <li>VS Code</li>
+                    <li>Terminal Linux</li>
+                </ul>
+            </div>
+            <div class="cart-competances">
+                <h3>Soft Skills</h3>
+                <ul>
+                    <li>Travail d'équipe</li>
+                    <li>Communication</li>
+                    <li>Gestion de projet</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="portfolio" id="Portfolio">
+        <h1>Portfolio</h1>
+        <div class="projet">
+            <h2>Projets Phares</h2>
+            <div class="mes-projet">
+                <div class="cart-projet">
+                    <h3>Portail Départemental</h3>
+                    <div class="photo-projet">
+                        <img src="image/uts.png" alt="Photo des projet">
+                    </div>
+                    <div class="infos">
+                        <p>Conception d'une plateforme vitrine pour le Département de Mathématiques de l'UFR ST (Université Thomas Sankara). Focus sur l'ergonomie et l'accessibilité des ressources académiques.</p>
+                        <div class="technologies">
+                            <span>HTML5</span>
+                            <span>CSS3</span>
+                            <span>JavaScript ES6</span>
+                        </div>
+                    </div>
+                    <div class="cart-projet-lien">
+                        <a href="https://github.com/ktapsoba14-byte/projet-departement-mathematique" target="_blank" rel="noopener noreferrer">Consulter sur GitHub</a>
+                    </div>
+                </div>
+                <div class="cart-projet">
+                    <h3>UTS'Store</h3>
+                    <div class="photo-projet">
+                        <img src="image/store.png" alt="Photo des projet">
+                    </div>
+                    <div class="infos">
+                        <p>Développement d'une application web dynamique de e-commerce pour l'association de vente de l'UTS. Gestion de catalogue et automatisation des flux de commandes.</p>
+                        <div class="technologies">
+                            <span>Django</span>
+                            <span>Python</span>
+                            <span>MySQL</span>
+                        </div>
+                    </div>
+                    <div class="cart-projet-lien">
+                        <a href="https://github.com/ktapsoba14-byte/Site-E-Commerce" target="_blank" rel="noopener noreferrer">Consulter sur GitHub</a>
+                    </div>
+                </div>
+                <div class="cart-projet">
+                    <h3>StockMaster Desktop</h3>
+                    <div class="photo-projet">
+                        <img src="image/java.png" alt="Photo des projet">
+                    </div>
+                    <div class="infos">
+                        <p>Logiciel de bureau robuste dédié à la gestion d'inventaire et des ventes. Optimisé pour la rapidité de saisie et la génération de rapports analytiques pour les commerçants.</p>
+                        <div class="technologies">
+                            <span>Java</span>
+                            <span>Java Swing</span>
+                            <span>SQLite</span>
+                        </div>
+                    </div>
+                    <div class="cart-projet-lien">
+                        <a href="https://github.com/ktapsoba14-byte/Application-de-gestion-de-stock" target="_blank" rel="noopener noreferrer">Consulter sur GitHub</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="article">
+            <h2>Derniers Articles du Blog</h2>
+            <div class="mes-articles">
+                <article class="cart-article">
+                    <div class="article-badge">Sécurité</div>
+                    <div class="article-content">
+                        <span class="article-date">5 Février 2026</span>
+                        <h3>Sécuriser ses échanges avec GnuPG</h3>
+                        <p>Apprenez à chiffrer vos communications et à signer vos fichiers sur Ubuntu pour une confidentialité totale.</p>
+                        <div class="article-footer">
+                            <span class="read-time">5 min de lecture</span>
+                            <a href="serveur.html" class="lien-article">Lire l'article →</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="cart-article">
+                    <div class="article-badge">Django</div>
+                    <div class="article-content">
+                        <span class="article-date">28 Janvier 2026</span>
+                        <h3>Premiers pas avec Django</h3>
+                        <p>Découvrez pourquoi Django est le framework Python préféré des développeurs pour créer des applications web robustes.</p>
+                        <div class="article-footer">
+                            <span class="read-time">8 min de lecture</span>
+                            <a href="django.html" class="lien-article">Lire l'article →</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="cart-article">
+                    <div class="article-badge">Git</div>
+                    <div class="article-content">
+                        <span class="article-date">15 Janvier 2026</span>
+                        <h3>Maîtriser Git & GitHub</h3>
+                        <p>Le guide ultime pour comprendre le versioning et collaborer efficacement sur vos projets informatiques.</p>
+                        <div class="article-footer">
+                            <span class="read-time">6 min de lecture</span>
+                            <a href="git-github.html" class="lien-article">Lire l'article →</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="Contact">
+        <h1>Contactez-nous !</h1>
+        <div>
+            <div class="generale">
+                <div class="infos-contact">
+                    <h2>Une collaboration en vue ?</h2>
+                    <p>Vous avez un projet innovant ou une opportunité professionnelle ? Discutons-en dès maintenant. Je m'engage à vous répondre sous 24h.</p>
+                </div>
+                <div class="form">
+                    <form id="contact-form">
+                        <h3>Envoyez-nous un mail !</h3>
+                        <div class="form-group">
+                            <label for="name">Nom Complet</label>
+                            <input type="text" name="Nom" id="nom" placeholder="Nom Complet">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" name="email" id="email" placeholder="Votre Email">
+                        </div>
+                        <div class="form-group">
+                            <label for="objet">Objet</label>
+                            <input type="text" name="objet" id="objet" placeholder="Objet">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="6" required class="message" placeholder="Message"></textarea>
+                        </div>
+                        <button type="submit">Envoyer le message</button>
+                        <div id="form-response" style="margin-top: 15px; padding: 10px; display: none; border-radius: 5px; text-align: center;"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Université Thomas SANKARA | Projet Web</p>
+        <p>Tous droits réservés.</p>
+    </footer>
+</body>
+</html>

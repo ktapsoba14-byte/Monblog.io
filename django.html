@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exposé Django - Le Framework des Perfectionnistes</title>
+    <style>
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            background: white;
+            padding: 40px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+
+        header {
+            background-color: #092e20;
+            color: white;
+            padding: 30px;
+            border-radius: 8px 8px 0 0;
+            margin: -40px -40px 30px -40px;
+            text-align: center;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 2.5rem;
+        }
+
+        h2 {
+            color: #092e20;
+            border-bottom: 2px solid #0929dd;
+            padding-bottom: 10px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #0929dd;
+            margin-top: 30px;
+        }
+
+        .intro {
+            font-style: italic;
+            color: #555;
+            font-size: 1.1rem;
+            border-left: 4px solid #0929dd;
+            padding-left: 20px;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        code, pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            display: block;
+            overflow-x: auto;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9rem;
+        }
+
+        .note {
+            background-color: #e7f3fe;
+            border-left: 6px solid #2196F3;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .badge {
+            background: #0929dd;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .back-link {
+            display: inline-block;
+            justify-content: right;
+            margin-bottom: 20px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <a href="index.html" class="back-link">← Retour au blog</a>
+        <h1>Django</h1>
+        <p>Le Framework pour les Perfectionnistes sous Pression</p>
+    </header>
+
+    <div class="intro">
+        <p>Imaginez que vous ayez une idée de génie. Vous êtes seul, le temps presse, et vous devez tout gérer : base de données, sécurité et interface. Si vous partez de zéro, vous passerez des mois sur la technique avant de coder votre première fonctionnalité.</p>
+    </div>
+
+    <h3>C’est là qu’intervient Django.</h3>
+    <p>Outil né dans une salle de rédaction de presse, Django gère le travail ingrat pour vous. C'est le moteur derrière <strong>Instagram, Spotify et la NASA</strong>.</p>
+
+    <h2>L'Architecture MVT</h2>
+    <p>Django sépare les responsabilités pour un code propre et maintenable :</p>
+    
+    <ul>
+        <li><strong><span class="badge">M</span> Modèle :</strong> La structure des données. Django traduit votre code Python en tables SQL automatiquement.</li>
+        <li><strong><span class="badge">V</span> Vue :</strong> Le cerveau logique. Elle traite les requêtes et renvoie les données.</li>
+        <li><strong><span class="badge">T</span> Template :</strong> La présentation (HTML). Elle affiche les données dynamiquement.</li>
+    </ul>
+
+    <h2>2. Configuration & Installation</h2>
+    <p>Sur votre machine (comme l'ASUS Vivobook), on commence toujours par isoler le projet :</p>
+    
+    <pre># Créer et activer l'environnement virtuel
+        python -m venv venv
+        source venv/bin/activate  # venv\Scripts\activate sur Windows
+
+# 2. Installation
+    pip install django
+
+# 3. Créer le projet "config" et l'app "blog"
+    django-admin startproject config .
+    python manage.py startapp blog</pre>
+
+    <div class="note">
+        <strong>💡 Note :</strong> Un <strong>Projet</strong> est votre site global. Une <strong>App</strong> est une fonctionnalité isolée (blog, boutique, forum).
+    </div>
+
+    <h2>3. Créer votre première page</h2>
+    <p>Le flux de données suit toujours le chemin : <strong>URL ➔ Vue ➔ Template</strong>.</p>
+
+    <h3>Étape A : La Vue (blog/views.py)</h3>
+<pre>from django.http import HttpResponse 
+
+def home(request): 
+    return HttpResponse("&lt;h1&gt;Bienvenue sur mon site Django !&lt;/h1&gt;")</pre>
+
+    <h3>Étape B : L'URL (config/urls.py)</h3>
+<pre>from django.urls import path 
+from blog.views import home 
+
+urlpatterns = [
+    path('', home, name='home'), # Page d'accueil
+]</pre>
+
+    <h2>4. Les Super-Pouvoirs</h2>
+    <h3>L'Interface d'Administration</h3>
+    <p>C'est l'atout majeur. Django génère une interface de gestion de contenu sans effort :</p>
+    <pre>python manage.py createsuperuser
+# Puis allez sur http://127.0.0.1:8000/admin</pre>
+
+    <h2>Pourquoi choisir Django en 2026 ?</h2>
+    <ul>
+        <li><strong>Productivité :</strong> On développe jusqu'à 5x plus vite.</li>
+        <li><strong>Sécurité :</strong> Protection native contre le vol de données et les injections SQL.</li>
+        <li><strong>IA-Friendly :</strong> Étant basé sur Python, l'intégration de modèles IA est directe.</li>
+    </ul>
+
+    <footer>
+        Django - Le meilleur des frameworks
+    </footer>
+</div>
+
+</body>
+</html>

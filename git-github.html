@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            line-height: 1.6;
+            color: #0929dd;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .Git-github {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid #f05032;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        h1 {
+            color: #0929dd;
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .voyage {
+            text-align: center;
+            font-style: italic;
+            color: #8b949e;
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            color: #f05032;
+            border-bottom: 1px solid #0929dd;
+            padding-bottom: 10px;
+            margin-top: 40px;
+        }
+
+        .text-long {
+            background: #0929dd;
+            padding: 20px;
+            border-left: 10px solid #f05032;
+            border-radius: 4px;
+            margin-bottom: 30px;
+            color: white;
+            font-weight: 600;
+            font-size: 1.2em;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        li {
+            margin-bottom: 15px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        li::before {
+            content: "▹";
+            position: absolute;
+            left: 0;
+            color: #f05032;
+            font-weight: 800;
+        }
+
+        .analogie {
+            background: #f4f7f6;
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px dashed #f05032;
+            margin: 20px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: #0d1117;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #30363d;
+        }
+
+        th {
+            color: #f05032;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+        }
+
+        code {
+            font-family: 'Consolas', monospace;
+            background: #21262d;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #ff7b72;
+        }
+
+        .command-table code {
+            color: #79c0ff;
+            font-size: 1.1rem;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #30363d;
+            color: #8b949e;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #f05032;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="Git-github">
+        <a href="index.html" class="back-link">← Retour au blog</a>
+        <h1>Git & GitHub</h1>
+        <p class="voyage">Le voyage dans le temps pour les développeurs.</p>
+        <div class="text-long">
+            <p>Avez-vous déjà connu cette sensation de froid dans le dos ? Ce moment où, après 6 heures de travail, une petite modification casse tout ? Sans Git, c'est le chaos. Avec Git, c'est juste un mauvais souvenir.</p>
+            <ul>
+                <li><strong>Git : </strong>c'est votre machine à remonter le temps. C'est l'outil qui vous permet de prendre des 'photos' de votre code à chaque étape pour pouvoir revenir en arrière en un seul clic si tout explose.</li>
+                <li><strong>GitHub : </strong>c’est le réseau social du futur pour les créateurs. C’est là que des millions de développeurs collaborent sur des projets incroyables, de l'intelligence artificielle aux jeux vidéo.</li>
+            </ul>
+        </div>
+        <h2>Git vs GitHub : Ne confondez plus les deux !</h2>
+        <p>C'est l'erreur classique des débutants. Voici comment l'expliquer simplement :</p>
+        <ul>
+            <li><strong>Git (Le Logiciel) : </strong>C'est l'outil que vous installez sur votre ordinateur. Il fonctionne localement (même sans internet) pour enregistrer l'historique de vos fichiers.</li>
+            <li><strong>GitHub (Le Cloud) : </strong>C'est une plateforme en ligne (un site web) qui héberge vos projets Git. C'est le "Facebook" ou le "Google Drive" des développeurs.</li>
+        </ul>
+        <div class="analogie">
+            <p><strong>🎮 Analogie : </strong>Git est comme votre console de jeux, et GitHub est comme le mode multijoueur en ligne pour jouer avec les autres.</p>
+        </div>
+        
+        <br>
+
+        <h2>Le fonctionnement : Le "Snapshooting"</h2>
+        <p>Les 3 étapes de Git (le flus de travail)</p>
+        <ul>
+            <li><strong>Working Directory : </strong>Le dossier où tu modifies tes fichiers.</li>
+            <li><strong>Staging Area (L'index) : </strong>La salle d'attente. Tu choisis quels fichiers tu veux sauvegarder.</li>
+            <li><strong>ocal Repo (Commit) : </strong>La photo officielle. Git enregistre une version précise de ton projet à cet instant.</li>
+        </ul>
+        <br>
+
+        <h2>Les commandes indispensables</h2>
+        <table>
+            <thead>
+                <th>Commande</th>
+                <th>Action</th>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>git init</code></td>
+                    <td>Créer un nouveau projet Git.</td>
+                </tr>
+                <tr>
+                    <td><code>git add .</code></td>
+                    <td>Mettre tous les fichiers dans la "salle d'attente".</td>
+                </tr>
+                <tr>
+                    <td><code>git commit -m "..."</code></td>
+                    <td>Enregistrer la version avec un commentaire.</td>
+                </tr>
+                <tr>
+                    <td><code>git push</code></td>
+                    <td>Envoyer son travail sur GitHub.</td>
+                </tr>
+                <tr>
+                    <td><code>git pull</code></td>
+                    <td>Récupérer le travail de ses collègues depuis GitHub</td>
+                </tr>
+            </tbody>
+        </table>
+        <br>
+
+        <h2>Pourquoi GitHub est indispensable pour un pro ?</h2>
+        <ul>
+            <li><strong>Travail d'Équipe : </strong>Plusieurs personnes peuvent travailler sur le même fichier en même temps grâce aux Branches (on sépare le code, on travaille, puis on fusionne ou "merge").</li>
+            <li><strong>L'Open Source : </strong>Vous pouvez copier le code de n'importe quel projet public (comme Django ou Linux) pour apprendre ou contribuer.</li>
+            <li><strong>Le Portfolio : </strong>Aujourd'hui, un profil GitHub bien rempli vaut plus qu'un CV papier pour un recruteur.</li>
+        </ul>
+        <br>
+        
+        <div class="footer">
+            <p><strong>Le réflexe Git : </strong>Git n'est pas juste un outil bonus, c'est l'assurance vie de votre projet. Que vous soyez seul ou en équipe, faire un commit régulièrement, c'est se donner le droit à l'erreur sans jamais rien perdre.</p>
+        </div>
+    </div>
+    
+</body>
+</html>

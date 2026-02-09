@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Article | GnuPG sur Ubuntu - Tapsoba.dev</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            background: white;
+            padding: 40px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+
+        header {
+            background-color: #921841;
+            color: white;
+            padding: 30px;
+            border-radius: 8px 8px 0 0;
+            margin: -40px -40px 30px -40px;
+            text-align: center;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 2.5rem;
+        }
+
+        h2 {
+            color: #921841;
+            border-bottom: 2px solid #0929dd;
+            padding-bottom: 10px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #0929dd;
+            margin-top: 30px;
+        }
+
+        .intro {
+            font-style: italic;
+            color: #555;
+            font-size: 1.1rem;
+            border-left: 4px solid #0929dd;
+            padding-left: 20px;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        li {
+            margin-bottom: 15px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        li::before {
+            content: "▹";
+            position: absolute;
+            left: 0;
+            color: #921841;
+            font-weight: 800;
+        }
+
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', Courier, monospace;
+            margin: 20px 0;
+            overflow-x: auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            justify-content: right;
+            margin-bottom: 20px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <a href="index.html" class="back-link">← Retour au blog</a>
+            <h1>GnuPG sur ubuntu</h1>
+            <p>Sécuriser ses échanges avec GnuPG sur Ubuntu</p>
+        </header>
+        <div class="intro">
+            <p>Dans un monde où la confidentialité des données est devenue une priorité, savoir chiffrer ses communications est une compétence essentielle pour tout futur ingénieur en informatique.</p>
+        </div>
+         <h2>Comprendre le concept des clés</h2>
+        <p>GPG repose sur la cryptographie asymétrique. Contrairement à un coffre-fort classique où une seule clé ouvre et ferme la porte, GPG utilise une paire de clés :</p>
+        <ul>
+            <li><strong>La clé publique :</strong> Vous la distribuez à tout le monde. Elle permet aux autres de vous envoyer des messages chiffrés ou de vérifier votre signature.</li>
+            <li><strong>La clé privée :</strong> Vous la gardez précieusement (et jalousement). Elle vous permet de déchiffrer les messages reçus et de signer vos propres envois.</li>
+        </ul>
+        <h2>Installation</h2>
+        <p>Sur Ubuntu, l'installation est très rapide via le terminal :</p>
+        <div class="code-block">
+            sudo apt update && sudo apt install gnupg
+        </div>
+        <h2>Création de votre paire de clés</h2>
+        <p>Une fois GPG installé, ouvrez un terminal et lancez la commande suivante :</p>
+        <div class="code-block">
+            gpg --full-generate-key
+        </div>
+        <h3>Les paramètres recommandés :</h3>
+        <ul>
+            <li><strong>Type de clé :</strong> Choisissez RSA and RSA (option par défaut).</li>
+            <li><strong>Taille :</strong> Optez pour 4096 bits pour une sécurité maximale.</li>
+            <li><strong>Expiration :</strong> Définissez une date (ex: 2 ans) pour vous forcer à renouveler vos clés régulièrement.</li>
+            <li><strong>Identité :</strong> Entrez votre nom et l'adresse e-mail que vous souhaitez protéger.</li>
+            <li><strong>Passphrase :</strong> Choisissez une phrase de passe complexe. C'est le dernier rempart si quelqu'un vole votre fichier de clé privée.</li>
+        </ul>
+        <h2>Les opérations de base</h2>
+        <h3>Exporter et partager sa clé publique</h3>
+        <p>Pour que quelqu'un puisse vous écrire, il lui faut votre clé publique :</p>
+        <div class="code-block">
+            gpg --export --armor "votre@email.com" > ma_cle_publique.asc
+        </div>
+        <p>Vous pouvez ensuite envoyer ce fichier .asc ou le publier sur un serveur de clés (comme keys.openpgp.org).</p>
+        <h3>Chiffrer un message</h3>
+        <p>Si vous voulez envoyer un fichier secret à un ami (appelons-le Alice), vous devez d'abord importer sa clé publique, puis chiffrer le fichier pour elle :</p>
+        <div class="code-block">
+            gpg --encrypt --recipient "alice@email.com" secret.txt
+        </div>
+        <p>Cela créera un fichier secret.txt.gpg que seule Alice pourra lire.</p>
+        <h3>Déchiffrer un message</h3>
+        <p>Quand vous recevez un fichier chiffré, c'est l'opération inverse :</p>
+        <div class="code-block">
+            gpg --decrypt secret.txt.gpg
+        </div>
+        <p>Le système vous demandera votre passphrase pour déverrouiller votre clé privée.</p>
+        <h2>La signature numérique : L'authenticité</h2>
+        <p>Le chiffrement assure la confidentialité, mais la signature assure l'intégrité. Signer un fichier permet à votre correspondant d'être certain que :</p>
+        <ul>
+            <li>C'est bien vous qui l'avez envoyé.</li>
+            <li>Le contenu n'a pas été modifié pendant le trajet.</li>
+        </ul>
+        <div class="code-block">
+            gpg --sign document.pdf
+        </div>
+        <h2>Conseils de sécurité essentiels</h2>
+        <ul>
+            <li><strong>Générez un certificat de révocation :</strong> Si vous perdez votre clé privée ou qu'elle est compromise, ce certificat permettra de prévenir le monde que votre ancienne clé n'est plus valide.</li>
+            <li><strong>Sauvegardez votre clé privée :</strong> Stockez-la sur une clé USB hors-ligne. Si vous perdez votre PC et n'avez pas de backup, vous ne pourrez plus jamais lire les messages qui vous sont destinés.</li>
+            <li><strong>Utilisez une interface graphique :</strong> Si la ligne de commande vous rebute, utilisez des outils comme Kleopatra (Windows/Linux) ou GPG Suite (macOS). Ils facilitent grandement la gestion des clés.</li>
+        </ul>
+    </div>
+</body>
+</html>
